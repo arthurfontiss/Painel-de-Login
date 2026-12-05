@@ -67,4 +67,26 @@ while True:
                 print('')
                 novouser = input(f'{vermelho}[{limpa}👤{vermelho}]{limpa} Escolha um nome de usuário: ').strip().upper()
 
-        novasenha = input(f'{vermelho}[{limpa}🔒{vermelho}]{limpa} Escolha uma senha: ')
+        novasenha = input(f'{vermelho}[{limpa}🔒{vermelho}]{limpa} Escolha uma senha: ').strip().upper()
+        while novasenha == '':
+            if novasenha == '':
+                print('')
+                print(f'{vermelho}O campo de Senha não pode ficar vazio!{limpa}')
+                print('')
+                novasenha = input(f'{vermelho}[{limpa}🔒{vermelho}]{limpa} Escolha uma senha: ').strip().upper()
+        
+        confirmasenha = input(f'{vermelho}[{limpa}🔒{vermelho}]{limpa} Confirme a senha: ').strip().upper()
+        while confirmasenha == '' or confirmasenha != novasenha:
+            if confirmasenha == '':
+                print('')
+                print(f'{vermelho}O campo de Senha não pode ficar vazio!{limpa}')
+                print('')
+                confirmasenha = input(f'{vermelho}[{limpa}🔒{vermelho}]{limpa} Confirme a senha: ').strip().upper()
+            else:
+                print('')
+                print(f'{vermelho}As senhas não coincidem!{limpa}')
+                print('')
+                confirmasenha = input(f'{vermelho}[{limpa}🔒{vermelho}]{limpa} Confirme a senha: ').strip().upper()
+
+        usuarios.append(novouser)
+        senhas.append(novasenha)
